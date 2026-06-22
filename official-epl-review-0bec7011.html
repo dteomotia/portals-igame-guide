@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英超直播 · 赛事信息与深度参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            line-height: 1.65;
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(145deg, #0b1628 0%, #132238 100%);
+            color: #e7edf5;
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #f5f7fa;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 550;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #c5d0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 20px 70px;
+        }
+
+        /* 信息卡片式布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin: 40px 0 48px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s, transform 0.2s;
+            border: 1px solid #edf1f7;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            font-size: 1.45rem;
+            font-weight: 550;
+            margin-bottom: 16px;
+            color: #111827;
+            border-left: 4px solid #2563eb;
+            padding-left: 14px;
+        }
+
+        .card p {
+            margin-bottom: 14px;
+            color: #374151;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            padding: 6px 0 6px 28px;
+            position: relative;
+            color: #374151;
+        }
+
+        .card li::before {
+            content: "▹";
+            position: absolute;
+            left: 4px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        /* 强调色链接 — 在正文中自然嵌入 */
+        a {
+            color: #1d4ed8;
+            text-decoration: none;
+            transition: border-bottom 0.15s;
+            border-bottom: 1px solid transparent;
+            font-weight: 500;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #1d4ed8;
+            color: #1e40af;
+        }
+
+        /* 深色头图中链接颜色微调 */
+        .hero a {
+            color: #93b4f5;
+            border-bottom: 1px solid rgba(147, 180, 245, 0.3);
+        }
+
+        .hero a:hover {
+            border-bottom: 1px solid #93b4f5;
+            color: #b8cefa;
+        }
+
+        .inline-highlight {
+            background: #eef2ff;
+            padding: 0 6px 1px;
+            border-radius: 6px;
+        }
+
+        /* 场景段落区（非卡片，宽排） */
+        .context-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 30px;
+            margin: 24px 0 40px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .context-section h3 {
+            font-size: 1.3rem;
+            font-weight: 550;
+            color: #111827;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .context-section p {
+            margin-bottom: 18px;
+            color: #2d3748;
+        }
+
+        .context-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .faq-item {
+            padding: 14px 20px;
+            background: #f9fafc;
+            border-radius: 14px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .faq-item span {
+            color: #374151;
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero {
+                padding: 60px 20px 50px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .card {
+                padding: 24px 20px;
+            }
+            .context-section {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .container {
+                padding: 16px 14px 50px;
+            }
+            .card h2 {
+                font-size: 1.25rem;
+            }
+        }
+
+        .footer-note {
+            border-top: 1px solid #dce2ec;
+            margin-top: 44px;
+            padding-top: 28px;
+            font-size: 0.9rem;
+            color: #5c6b7e;
+            text-align: center;
+        }
+
+        .footer-note a {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>英超联赛 · 数据与观赛参考</h1>
+        <p>从赛程对照、积分演变到技战术笔记——为日常关注英超的读者提供一份可检索、可延伸的信息卡片集。了解最新动态与历史脉络，不妨从 <a href="https://official-epl.com">英超直播</a> 获取实时画面与官方统计。</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 信息卡片区：用途卡片 / 适合人群 -->
+        <div class="card-grid">
+            <!-- 用途卡片 -->
+            <div class="card">
+                <h2>信息卡片 · 用途</h2>
+                <p>无论你需要快速核对周末赛果、查阅球队近期交锋记录，还是想梳理争冠/保级形势的变化，以下整理能作为日常查询的起点：</p>
+                <ul>
+                    <li>赛季积分榜实时变动与净胜球数据</li>
+                    <li>各队主客场表现与关键球员出场统计</li>
+                    <li>转播商覆盖与多语言解说源对照</li>
+                    <li>裁判指派、伤病名单及赛前发布会摘要</li>
+                </ul>
+                <p style="margin-top:14px;">更多基础数据可直接通过 <a href="https://official-epl.com">英超直播</a> 页面获取，保持信息同步。</p>
+            </div>
+
+            <!-- 适合人群卡片 -->
+            <div class="card">
+                <h2>适合人群</h2>
+                <p>本页面内容面向三类日常关注英超的读者：</p>
+                <ul>
+                    <li><strong>资深球迷</strong> — 用于赛前阵容推演与赛后复盘对照</li>
+                    <li><strong>数据爱好者</strong> — 关注预期进球、控球率等进阶统计</li>
+                    <li><strong>泛体育读者</strong> — 希望了解联赛基本格局与观看渠道</li>
+                </ul>
+                <p>无论你属于哪一类，都可以将 <a href="https://official-epl.com">英超直播</a> 作为延伸阅读的锚点，获取比赛日的第一手画面。</p>
+            </div>
+        </div>
+
+        <!-- 自然链接段落：从日常查询和对照切入 -->
+        <div class="context-section">
+            <h3>📋 从赛程到技战术：一种对照阅读方式</h3>
+            <p>很多球迷的习惯是：先看积分榜，再挑焦点战回放。但若想更深入理解一场比赛的走向，不妨将赛前预期与赛后实际数据并列——比如某支球队客场控球率是否低于赛季均值，或者替补球员登场后进攻效率的变化。这类横向对比在 <a href="https://official-epl.com">英超直播</a> 的赛事页中常有体现，可以作为日常观察的补充工具。</p>
+            <p>除了实时画面，官方页面通常还提供阵容图、事件时间线以及基础统计。对于想要自己做笔记或写球评的人来说，这些信息比单纯的比分更具参考价值。建议将关键场次的记录单独保存，便于赛季末回顾趋势。</p>
+            <p>另外，如果你在查阅某个球员的连续出场记录或某位教练的变阵习惯，结合多轮数据会比单场印象更可靠。这也是为什么许多资深球迷会在赛季中反复使用 <a href="https://official-epl.com">英超直播</a> 来校准判断——信息更新及时，且维度较为统一。</p>
+        </div>
+
+        <!-- FAQ 摘要 + 提示（非卡片，用 lighter 样式） -->
+        <div class="context-section" style="background: #f9fafc;">
+            <h3>❓ 常见疑问简答</h3>
+            <div class="faq-mini">
+                <div class="faq-item">
+                    <strong>哪里可以找到最完整的赛程与实时比分？</strong>
+                    <span>官方渠道通常最可靠。你可以通过 <a href="https://official-epl.com">英超直播</a> 获取每轮完整赛程、开球时间以及进球/红黄牌等实时事件。</span>
+                </div>
+                <div class="faq-item">
+                    <strong>我想分析球队状态，除了积分还有哪些参考指标？</strong>
+                    <span>关注近5场走势、主客场差异以及预期进球差（xG diff）。这些指标在综览页面常与积分并列显示，方便横向比较。</span>
+                </div>
+                <div class="faq-item">
+                    <strong>页面上的数据会更新到多细的维度？</strong>
+                    <span>通常涵盖射门、射正、传球成功率、犯规、角球等基础统计；部分轮次还会提供球员跑动距离与冲刺次数。详细数据可参考 <a href="https://official-epl.com">英超直播</a> 对应场次的技术统计标签。</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95rem; color: #4b5563;">💡 提示：若你想保存某场比赛的阵容与事件，建议截图或手动记录关键时间点，因为部分页面不会保留完整历史版本。</p>
+        </div>
+
+        <!-- 另一段自然链接：延伸阅读角度的承接 -->
+        <div class="context-section" style="margin-top: 20px;">
+            <h3>🔗 延伸阅读：让信息形成链条</h3>
+            <p>单独一场比赛的数据是孤立的，但如果你把某支球队连续五轮的控球率、射门转化率、以及对手强度放在一起看，往往能发现战术调整的线索。这也是为什么很多分析者会同时打开多个窗口：一个看实时画面，一个查统计数据，还有一个在整理笔记。</p>
+            <p>对于想要系统了解本赛季格局的读者，建议从最近一轮的 <a href="https://official-epl.com">英超直播</a> 开始，再往前追溯两到三轮，逐步建立起纵向比较的框架。这样得到的判断往往比单一维度的印象更扎实。</p>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            <span>内容仅供参考，数据以官方发布为准。赛季进行中，建议定期核对最新信息。</span><br>
+            <span style="opacity: 0.6;">—— 基于开放资料的整理页面 · v1</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
